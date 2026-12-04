@@ -119,7 +119,7 @@ There are no automated tests.
 - **Docker:** `Dockerfile` runs `gunicorn model_api:app` on port 8080 (Python 3.11).
 - **Runable:** `website.config.json` points to a Runable preview host (`*.runable.site`).
 
-**Possible `/api` prefix mismatch.** In this build the Flask routes have no `/api` prefix (`/health`, `/predict` and so on), while the frontend calls `/api/*`. Locally this works because the Vite proxy strips `/api`. On Vercel, unless the platform rewrites the path, requests reach Flask with the `/api` prefix and may return 404. This has not been verified against a live deployment.
+**`/api` routing on Vercel (fixed 4 December 2026).** `vercel.json` rewrites `/api/*` to `api/index.py`, which strips the `/api` prefix before Flask handles the request, so the prefix-free Flask routes work in production. Every Vercel deploy from April to December 2026 had failed schema validation because `includeFiles` and `excludeFiles` were arrays. They are now glob strings, and the live site at https://metropt3-dashboard.vercel.app returns 200 for `/api/health` and `/api/model-metrics`.
 
 ## Limitations and next steps
 
